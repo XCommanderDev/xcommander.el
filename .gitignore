@@ -1,0 +1,4 @@
+*.elc
+/.build/
+/.swiftpm/
+.DS_Store
