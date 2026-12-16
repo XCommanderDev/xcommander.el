@@ -1,16 +1,13 @@
 {
   "fill" : {
-    "linear-gradient" : [
-      "extended-gray:1.00000,1.00000",
-      "extended-gray:1.00000,1.00000"
-    ]
+    "solid" : "extended-gray:1.00000,1.00000"
   },
   "groups" : [
     {
       "layers" : [
         {
-          "image-name" : "X-hat-black-on-white2.svg",
-          "name" : "X-hat-black-on-white2"
+          "image-name" : "XCommander-black.svg",
+          "name" : "XCommander-black"
         }
       ],
       "shadow" : {
