@@ -123,9 +123,14 @@ app's scheme after the project."
 
 (defun xcommander-xcode-selector-args (root)
   "Return the xcodebuild arguments that choose what to build in ROOT.
-That's the workspace or project and a scheme, or, when no scheme is
-saved, the project and the target named after it.  File names are
-relative to ROOT."
+That's the workspace or project, and a scheme.  File names are
+relative to ROOT.
+
+When no scheme is saved, as in projects XcodeGen makes, use the
+project and the scheme xcodebuild makes on the fly for the target
+named after it.  Building the target itself would put the app in the
+project's build folder instead of DerivedData, where SourceKit-LSP and
+XCommander look for it."
   (pcase-let ((`(,kind . ,container)
                (or (xcommander-xcode-container root)
                    (user-error "No .xcworkspace or .xcodeproj in %s" root))))
@@ -134,7 +139,7 @@ relative to ROOT."
               "-scheme" scheme)
       (if-let* ((project (xcommander--project-in root)))
           (list "-project" (file-name-nondirectory project)
-                "-target" (file-name-base project))
+                "-scheme" (file-name-base project))
         (user-error "No scheme in %s, and no project to fall back on"
                     (file-name-nondirectory container))))))
 
@@ -148,6 +153,13 @@ relative to ROOT."
       (json-parse-buffer :object-type 'alist :array-type 'list
                          :null-object nil))))
 
+(defun xcommander-xcode--derived-data-name (root)
+  "Return how the DerivedData folder of ROOT's project starts, or nil.
+Xcode names it after the workspace or project, with spaces turned
+into underscores, then adds a dash and a hash."
+  (when-let* ((container (cdr (xcommander-xcode-container root))))
+    (string-replace " " "_" (file-name-base container))))
+
 (defun xcommander-xcode-derived-data (root)
   "Return the DerivedData folder of ROOT's project, or nil.
 Read it from the buildServer.json that xcode-build-server writes.
@@ -159,12 +171,10 @@ workspace or project, and take the newest if there are several."
         (and (stringp build-root)
              (file-directory-p build-root)
              (file-name-as-directory build-root)))
-      (when-let* ((container (cdr (xcommander-xcode-container root)))
+      (when-let* ((name (xcommander-xcode--derived-data-name root))
                   (base (expand-file-name xcommander-derived-data-directory))
                   ((file-directory-p base))
-                  ;; Xcode turns spaces into underscores and adds a
-                  ;; hash of 28 lowercase letters.
-                  (name (string-replace " " "_" (file-name-base container)))
+                  ;; The hash is 28 lowercase letters.
                   (folders (directory-files
                             base t
                             (format "\\`%s-[a-z]\\{28\\}\\'"

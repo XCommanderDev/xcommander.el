@@ -24,6 +24,16 @@
 ;;   Swift packages   `xcommander-spm-build', `xcommander-spm-test',
 ;;                    `xcommander-spm-run', `xcommander-spm-clean'
 ;;   macOS apps       `xcommander-macos-build', `xcommander-macos-run'
+;;   iOS apps         `xcommander-ios-build', `xcommander-ios-run',
+;;                    `xcommander-ios-run-fresh', `xcommander-ios-clean',
+;;                    `xcommander-ios-watch', `xcommander-ios-watch-stop',
+;;                    `xcommander-ios-new-project'
+;;   Logs             `xcommander-log-start', `xcommander-log-stop',
+;;                    `xcommander-log-clear'
+;;   Simulators       `xcommander-simulator-restore-status-bar'
+;;   SourceKit-LSP    `xcommander-lsp-mode-setup', `xcommander-eglot-setup',
+;;                    `xcommander-build-server-ensure',
+;;                    `xcommander-build-server-regenerate'
 ;;   Debugging        `xcommander-dap-mode-setup'
 
 ;;; Code:
@@ -32,6 +42,11 @@
 (require 'xcommander-project)
 (require 'xcommander-spm)
 (require 'xcommander-xcode)
+(require 'xcommander-simulator)
+(require 'xcommander-log)
+(require 'xcommander-ios)
+(require 'xcommander-lsp)
+(require 'xcommander-new)
 (require 'xcommander-debug)
 
 (provide 'xcommander)

@@ -41,6 +41,25 @@ skipped.  That makes optional arguments easy to write."
 A nil in COMMANDS is skipped."
   (string-join (delq nil commands) " && "))
 
+(defun xcommander--process-output (program &rest args)
+  "Run PROGRAM with ARGS and return what it printed, trimmed.
+Return nil when PROGRAM fails.  What it prints on standard error is
+thrown away."
+  (with-temp-buffer
+    (when (eq 0 (apply #'call-process program nil '(t nil) nil args))
+      (string-trim (buffer-string)))))
+
+(defun xcommander--process-json (program &rest args)
+  "Run PROGRAM with ARGS and parse the JSON it prints.
+Objects become alists and arrays lists.  Return nil when PROGRAM fails
+or prints something that isn't JSON."
+  (with-temp-buffer
+    (when (eq 0 (apply #'call-process program nil '(t nil) nil args))
+      (goto-char (point-min))
+      (ignore-errors
+        (json-parse-buffer :object-type 'alist :array-type 'list
+                           :null-object nil)))))
+
 (defun xcommander--compile (directory command &optional on-success)
   "Run shell COMMAND from DIRECTORY in a compilation buffer.
 When ON-SUCCESS is non-nil, call it with no arguments once COMMAND

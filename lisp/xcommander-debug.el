@@ -23,11 +23,9 @@
   "Return the lldb-dap of the selected Xcode, or nil.
 Older Xcodes call it lldb-vscode."
   (seq-some (lambda (name)
-              (with-temp-buffer
-                (when (zerop (call-process "xcrun" nil '(t nil) nil
-                                           "--find" name))
-                  (let ((path (string-trim (buffer-string))))
-                    (and (file-executable-p path) path)))))
+              (when-let* ((path (xcommander--process-output
+                                 "xcrun" "--find" name)))
+                (and (file-executable-p path) path)))
             '("lldb-dap" "lldb-vscode")))
 
 (defvar dap-lldb-debug-program)
@@ -64,7 +62,7 @@ Then pick one of the \"Swift\" templates with `dap-debug'."
          :name "Swift macOS: Debug App"
          :program (lambda ()
                     (or (when-let* ((root (xcommander-xcode-root))
-                                    (app (xcommander-macos-built-app root)))
+                                    (app (xcommander-xcode-built-app root "macosx")))
                           (xcommander-app-executable app))
                         (read-file-name "App executable: ")))
          :cwd (lambda () (or (xcommander-xcode-root) default-directory))
