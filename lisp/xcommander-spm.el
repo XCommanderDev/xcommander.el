@@ -40,9 +40,16 @@ With a prefix argument, ask for a FILTER, such as MyTests/testFoo."
               (read-string "Test filter (e.g. MyTests/testFoo): "))))
   (xcommander--compile
    (xcommander-spm--root)
-   (xcommander--shell-command
-    "swift" "test"
-    (and filter (not (string-empty-p filter)) (list "--filter" filter)))))
+   (concat
+    ;; Swift Testing prints SF Symbols when the SF Pro font is
+    ;; installed, and Emacs fonts rarely have them.  Ask for plain
+    ;; Unicode symbols.  The variable is part of the command, not the
+    ;; process environment, so `recompile' keeps it.  `env' rather
+    ;; than a VAR=value prefix works whatever `shell-file-name' is.
+    "env SWT_SF_SYMBOLS_ENABLED=0 "
+    (xcommander--shell-command
+     "swift" "test"
+     (and filter (not (string-empty-p filter)) (list "--filter" filter))))))
 
 ;;;###autoload
 (defun xcommander-spm-run (&optional product)
