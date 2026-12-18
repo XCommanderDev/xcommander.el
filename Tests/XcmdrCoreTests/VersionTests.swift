@@ -1,8 +1,0 @@
-import Testing
-import XcmdrCore
-
-@Test func versionIsSemantic() {
-  let parts = xcmdrVersion.split(separator: ".")
-  #expect(parts.count == 3)
-  #expect(parts.allSatisfy { Int($0) != nil })
-}

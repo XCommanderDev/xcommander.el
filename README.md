@@ -12,11 +12,12 @@ only it does well, like SwiftUI previews and signing.
 
 It has two parts:
 
-- **The Emacs package**, in Emacs Lisp: the commands, the menus and the
-  buffers you work in.
-- **`xcmdr`**, a small server written in Swift. Emacs starts it and talks
-  to it over JSON-RPC. It does what Emacs Lisp can't do well, like reading
-  the Xcode project model, caching it, and filtering build output and logs.
+- **The Emacs package**, this repository, in Emacs Lisp: the commands, the
+  menus and the buffers you work in.
+- **[`xcmdr`](https://github.com/XCommanderDev/xcmdr)**, a small server
+  written in Swift. Emacs starts it and talks to it over JSON-RPC. It does
+  what Emacs Lisp can't do well, like reading the Xcode project model and
+  serving it to SourceKit-LSP, and following builds, tests and logs.
 
 ## Status
 
